@@ -1,0 +1,4 @@
+#include "resource.h"
+
+// 把 UI 直接編進 exe，所以發佈只需要一個檔案
+IDR_INDEX_HTML RCDATA "..\\ui\\index.html"
