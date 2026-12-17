@@ -1,0 +1,24 @@
+name: Build MOViewer
+
+on:
+  workflow_dispatch:
+  push:
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Configure and Build
+        shell: pwsh
+        run: |
+          $src = if (Test-Path "CMakeLists.txt") { "." } else { "MOViewer" }
+          cmake -S $src -B build -A x64
+          cmake --build build --config Release
+
+      - name: Upload MOViewer.exe
+        uses: actions/upload-artifact@v4
+        with:
+          name: MOViewer-exe
+          path: build/Release/MOViewer.exe
