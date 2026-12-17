@@ -8,9 +8,12 @@ jobs:
   build:
     runs-on: windows-latest
     steps:
-      - uses: actions/checkout@v4
-        with:
-          ref: main
+      - name: Checkout (SHA-256 compatible)
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          git clone --depth 1 "https://x-access-token:${env:GH_TOKEN}@github.com/${{ github.repository }}.git" .
 
       - name: Configure and Build
         shell: pwsh
